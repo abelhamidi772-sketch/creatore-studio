@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Creator Studio">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8B7CFF"/>
+      <stop offset=".55" stop-color="#6C5CE7"/>
+      <stop offset="1" stop-color="#2DD4BF"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx=".2" cy=".1" r=".75">
+      <stop offset="0" stop-color="#8B7CFF" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#8B7CFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx=".85" cy=".9" r=".7">
+      <stop offset="0" stop-color="#2DD4BF" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#2DD4BF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFE7A3"/>
+      <stop offset="1" stop-color="#F4C56A"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#0C1220"/>
+  <rect width="512" height="512" rx="112" fill="url(#glowA)"/>
+  <rect width="512" height="512" rx="112" fill="url(#glowB)"/>
+  <circle cx="256" cy="256" r="177" fill="none" stroke="#9B8CF8" stroke-opacity=".32" stroke-width="6"/>
+  <rect x="106" y="106" width="300" height="300" rx="70" fill="url(#tile)"/>
+  <path d="M224 199.5 311 256l-87 56.5v-113Z" fill="#0C1220"/>
+  <path d="M386 104c6 20 11 25 31 31-20 6-25 11-31 31-6-20-11-25-31-31 20-6 25-11 31-31Z" fill="url(#gold)"/>
+  <circle cx="105" cy="402" r="11" fill="#2DD4BF"/>
+</svg>
