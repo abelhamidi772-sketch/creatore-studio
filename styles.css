@@ -4446,3 +4446,50 @@ textarea[dir="auto"] {
     grid-template-columns: 1fr;
   }
 }
+/* App-like mobile spacing & compact sizing */
+@media (max-width: 640px) {
+  body {
+    font-size: 14px;
+    line-height: 1.4;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .topbar,
+  header {
+    padding: 8px 12px;
+    gap: 8px;
+  }
+
+  .card,
+  section,
+  .panel {
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 14px;
+    gap: 8px;
+  }
+
+  h1, .hero-title {
+    font-size: 1.25rem;
+    line-height: 1.25;
+    margin-bottom: 6px;
+  }
+
+  h2, .section-title {
+    font-size: 1.05rem;
+    line-height: 1.3;
+    margin-bottom: 6px;
+  }
+
+  p, label, span {
+    line-height: 1.38;
+  }
+
+  button,
+  .btn,
+  .plan-chip {
+    padding: 8px 12px;
+    font-size: 0.875rem;
+    border-radius: 10px;
+  }
+}
