@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>استوديو صانع المحتوى — Creator Studio</title>
+  <meta name="description" content="استوديو صانع المحتوى: حوّل فكرة واحدة إلى خطاف وسكربت وتعليق وهاشتاغات جاهزة لتيك توك وإنستغرام وفيسبوك، بأي لغة، مع أوقات نشر مقترحة وحفظ محلي كامل.">
+  <meta name="theme-color" content="#131B2E">
+  <meta name="color-scheme" content="dark">
+  <meta name="application-name" content="Creator Studio">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Creator Studio">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="./icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="preload" href="./fonts/ibm-plex-sans-arabic-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/ibm-plex-sans-arabic-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./css/styles.css">
+  <script src="./js/app.js" defer></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js"));
+    }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">تجاوز إلى المحتوى</a>
+  <div class="ambient" aria-hidden="true">
+    <span class="ambient__orb ambient__orb--violet"></span>
+    <span class="ambient__orb ambient__orb--cyan"></span>
+    <span class="ambient__grid"></span>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar__inner container">
+      <a class="brand" href="#studio" aria-label="استوديو صانع المحتوى — الصفحة الرئيسية">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 512 512" role="img">
+            <defs>
+              <linearGradient id="brandGradient" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#8B7CFF"/>
+                <stop offset=".55" stop-color="#6C5CE7"/>
+                <stop offset="1" stop-color="#2DD4BF"/>
+              </linearGradient>
+            </defs>
+            <rect width="512" height="512" rx="128" fill="#131B2E"/>
+            <circle cx="256" cy="256" r="176" fill="none" stroke="url(#brandGradient)" stroke-width="14" opacity=".35"/>
+            <rect x="138" y="138" width="236" height="236" rx="60" fill="url(#brandGradient)"/>
+            <path d="M228 202.5 304 256l-76 53.5v-107Z" fill="#0C1220"/>
+            <path d="M386 104c6 20 11 25 31 31-20 6-25 11-31 31-6-20-11-25-31-31 20-6 25-11 31-31Z" fill="#F4C56A"/>
+            <circle cx="128" cy="390" r="14" fill="#2DD4BF"/>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <strong>استوديو صانع المحتوى</strong>
+          <small>Creator Studio</small>
+        </span>
+      </a>
+
+      <nav class="topnav" id="topnav" aria-label="التنقل الرئيسي"></nav>
+
+      <div class="topbar__tools">
+        <span class="net-state" id="connection" role="img" title="متصل بالإنترنت" aria-label="متصل بالإنترنت"><span class="net-state__dot"></span></span>
+        <span class="save-state" id="save-status" role="status" aria-live="polite">
+          <span class="save-state__dot" aria-hidden="true"></span>
+          <span id="save-label">محفوظ محلياً</span>
+        </span>
+        <button class="plan-chip" id="plan-pill" type="button" data-nav="premium" aria-label="الخطة الحالية: مجاني — عرض Premium">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 3 2.3 5.2 5.7.6-4.3 3.8 1.2 5.6-4.9-2.9-4.9 2.9 1.2-5.6L4 8.8l5.7-.6L12 3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+          <span id="plan-pill-label">مجاني</span>
+        </button>
+        <button class="icon-btn topbar__install" id="install-btn-top" type="button" data-action="install" hidden aria-label="تثبيت التطبيق">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 19h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main container" id="main" tabindex="-1">
+    <!-- ============================ الاستوديو ============================ -->
+    <section class="view" id="view-studio" data-view="studio" aria-labelledby="studio-title">
+      <div class="hero">
+        <div class="hero__copy">
+          <span class="eyebrow"><span class="eyebrow__dot"></span> استوديو ذكي يعمل دون اتصال</span>
+          <h1 id="studio-title" tabindex="-1">فكرة واحدة، <span class="text-gradient">محتوى جاهز</span> لكل منصة.</h1>
+          <p>اكتب فكرتك بأي لغة، اختر منصاتك، واحصل على خطاف وسكربت وتعليق وهاشتاغات ووقت نشر مقترح — كل شيء قابل للتحرير ومحفوظ على جهازك.</p>
+          <div class="hero__badges" role="group" aria-label="مزايا الاستوديو">
+            <span class="hero-badge">🌍 أي لغة + اتجاه تلقائي</span>
+            <span class="hero-badge">📱 PWA قابل للتثبيت</span>
+            <span class="hero-badge">🔒 بيانات محلية 100%</span>
+          </div>
+        </div>
+        <div class="hero__aside">
+          <div class="hero-metric">
+            <span class="hero-metric__label">الخطة الحالية</span>
+            <strong id="hero-plan">مجاني</strong>
+            <small id="hero-plan-note">15 توليداً كل 48 ساعة</small>
+          </div>
+          <div class="hero-metric hero-metric--accent">
+            <span class="hero-metric__label">الأفكار النشطة</span>
+            <strong id="hero-active">0 / 15</strong>
+            <small>المنشورة لا تستهلك المساحة</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="studio-layout">
+        <form class="panel studio-form" id="idea-form" novalidate>
+          <div class="panel-head">
+            <div>
+              <span class="card-kicker">الخطوة 1 · الفكرة</span>
+              <h2>ماذا تريد أن تنشر اليوم؟</h2>
+              <p class="muted">كل ما تكتبه يبقى في متصفحك — لا حساب ولا خادم.</p>
+            </div>
+            <button class="btn btn--ghost btn--sm" type="button" data-action="clear-form">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7m-8 0 1 13h8l1-13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              مسح
+            </button>
+          </div>
+
+          <div class="field">
+            <div class="label-row">
+              <label for="idea-title">عنوان الفكرة <span class="req" aria-hidden="true">*</span></label>
+              <span class="counter" id="title-counter">0 / 120</span>
+            </div>
+            <input id="idea-title" name="title" type="text" maxlength="120" dir="auto" autocomplete="off" placeholder="مثال: 3 حيل لتصوير المنتجات بالهاتف" aria-describedby="title-help title-error" data-autodir>
+            <p class="hint" id="title-help">اكتب بأي لغة — سنولّد الصياغة بلغة المحتوى التي تختارها.</p>
+            <p class="error" id="title-error" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <div class="label-row">
+              <label for="idea-topic">الموضوع أو الزاوية <span class="optional">اختياري</span></label>
+              <span class="counter" id="topic-counter">0 / 600</span>
+            </div>
+            <textarea id="idea-topic" name="topic" rows="4" maxlength="600" dir="auto" placeholder="الجمهور، المشكلة، النتيجة، أو أي تفاصيل تريد أن يبني عليها الاستوديو…" aria-describedby="topic-help" data-autodir></textarea>
+            <p class="hint" id="topic-help">✨ لا تحتاج لجمل كاملة؛ الكلمات المفتاحية تكفي.</p>
+          </div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="idea-type">نوع المحتوى</label>
+              <select id="idea-type" name="contentType">
+                <option value="tip">نصيحة سريعة</option>
+                <option value="tutorial">شرح تعليمي</option>
+                <option value="story">قصة أو تجربة</option>
+                <option value="product">منتج أو خدمة</option>
+                <option value="list">قائمة نقاط</option>
+                <option value="opinion">رأي أو نقاش</option>
+                <option value="bts">كواليس</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="idea-status">حالة الفكرة</label>
+              <select id="idea-status" name="status">
+                <option value="idea">فكرة</option>
+                <option value="ready" selected>جاهز</option>
+                <option value="scheduled">مجدول</option>
+                <option value="published">منشور</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="idea-language">لغة المحتوى</label>
+              <select id="idea-language" name="language">
+                <option value="auto">تلقائي — لغة الفكرة</option>
+                <option value="ar">العربية</option>
+                <option value="fr">Français — الفرنسية</option>
+                <option value="en">English — الإنجليزية</option>
+                <option value="es">Español — الإسبانية</option>
+                <option value="custom">لغة أخرى…</option>
+              </select>
+            </div>
+            <div class="field" id="custom-lang-field" hidden>
+              <label for="custom-language">اسم اللغة المخصصة</label>
+              <input id="custom-language" name="customLanguage" type="text" maxlength="40" dir="auto" placeholder="مثال: Türkçe، Deutsch، 日本語…" autocomplete="off">
+            </div>
+            <div class="field field--wide">
+              <label for="idea-tone">نبرة الصياغة</label>
+              <select id="idea-tone" name="tone">
+                <option value="friendly">ودّية وقريبة</option>
+                <option value="educational">تعليمية ومرتّبة</option>
+                <option value="bold">جريئة ومباشرة</option>
+              </select>
+            </div>
+          </div>
+          <p class="detect-hint" id="detect-hint" aria-live="polite"></p>
+
+          <fieldset class="field fieldset-reset">
+            <legend>قالب السكربت</legend>
+            <div class="template-grid" id="template-grid"></div>
+            <p class="error" id="template-error" role="alert"></p>
+          </fieldset>
+
+          <fieldset class="field fieldset-reset" id="platforms-field">
+            <legend>المنصات <span class="req" aria-hidden="true">*</span></legend>
+            <p class="hint">اختيار أكثر من منصة ينتج صيغة مستقلة لكل واحدة.</p>
+            <div class="platform-picker">
+              <label class="platform-option platform-option--tiktok">
+                <input type="checkbox" name="platform" value="tiktok" checked>
+                <span class="platform-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M14 4v9.4a4.4 4.4 0 1 1-3.2-4.25" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M14 4c.45 2.5 1.9 3.95 4.4 4.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </span>
+                <span class="platform-option__copy"><strong>تيك توك</strong><small>خطاف سريع وفيديو قصير</small></span>
+                <span class="platform-option__check" aria-hidden="true">✓</span>
+              </label>
+              <label class="platform-option platform-option--instagram">
+                <input type="checkbox" name="platform" value="instagram" checked>
+                <span class="platform-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="3.5" width="17" height="17" rx="5" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.15" fill="currentColor"/></svg>
+                </span>
+                <span class="platform-option__copy"><strong>إنستغرام</strong><small>ريلز وتعليق منسّق</small></span>
+                <span class="platform-option__check" aria-hidden="true">✓</span>
+              </label>
+              <label class="platform-option platform-option--facebook">
+                <input type="checkbox" name="platform" value="facebook">
+                <span class="platform-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M14.5 8.5H17V5h-2.5C11.9 5 10 6.9 10 9.5V12H7.5v3.5H10V21h3.5v-5.5H16l.8-3.5h-3.3V9.8c0-.8.4-1.3 1-1.3Z" fill="currentColor"/></svg>
+                </span>
+                <span class="platform-option__copy"><strong>فيسبوك</strong><small>سرد واضح ومترابط</small></span>
+                <span class="platform-option__check" aria-hidden="true">✓</span>
+              </label>
+            </div>
+            <p class="error" id="platforms-error" role="alert"></p>
+          </fieldset>
+
+          <div class="form-actions">
+            <button class="btn btn--primary btn--lg" type="submit" id="generate-btn">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M18.5 15l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9.9-2.1Z" fill="currentColor"/></svg>
+              <span id="generate-label">توليد المحتوى</span>
+            </button>
+            <p class="form-note" id="generate-note"></p>
+          </div>
+        </form>
+
+        <aside class="studio-aside" aria-label="الحصة والمساعدة">
+          <div id="usage-card"></div>
+          <div id="ad-card"></div>
+          <div class="panel tip-card">
+            <span class="tip-card__icon" aria-hidden="true">🎯</span>
+            <h3>نصيحة الاستوديو</h3>
+            <p id="studio-tip">أول 3 ثوانٍ تصنع القرار: ابدأ بسؤال أو معلومة مفاجئة، ثم اشرح الفائدة، واختم بدعوة واضحة.</p>
+            <button class="link-btn" type="button" data-action="new-tip">نصيحة أخرى <span aria-hidden="true">↻</span></button>
+          </div>
+          <div class="panel mini-privacy">
+            <span class="mini-privacy__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 3 5 6v5c0 4.6 2.9 8.4 7 10 4.1-1.6 7-5.4 7-10V6l-7-3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <div>
+              <h3>خصوصية بالتصميم</h3>
+              <p>لا تتبّع ولا خادم. أفكارك تبقى في <code>localStorage</code> على جهازك.</p>
+              <button class="link-btn" type="button" data-nav="privacy">اقرأ السياسة <span aria-hidden="true">←</span></button>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <section class="result-zone" id="studio-result" aria-label="معاينة المحتوى المولّد"></section>
+    </section>
+
+    <!-- ============================ المنصات والأوقات ============================ -->
+    <section class="view" id="view-platforms" data-view="platforms" aria-labelledby="platforms-title" hidden>
+      <header class="section-head">
+        <span class="kicker"><span class="kicker__dot"></span> مكتبة المحتوى</span>
+        <h1 id="platforms-title" tabindex="-1">المنصات والأوقات</h1>
+        <p>أفضل أوقات النشر لكل منصة، مخطط أسبوعي ذكي، وكل فكرة موزّعة على منصاتها مع الوقت والحالة.</p>
+      </header>
+
+      <div class="best-time-grid" id="best-times" aria-label="أفضل أوقات النشر"></div>
+
+      <section class="panel weekly-panel" id="weekly-plan" aria-label="المخطط الأسبوعي"></section>
+
+      <section class="library-section" aria-labelledby="library-title">
+        <div class="library-head">
+          <div>
+            <span class="card-kicker">كل الأفكار</span>
+            <h2 id="library-title">أفكارك حسب المنصة</h2>
+          </div>
+          <div class="filter-chips" id="platform-filter-chips" role="group" aria-label="تصفية حسب المنصة"></div>
+        </div>
+        <div id="platform-library"></div>
+      </section>
+    </section>
+
+    <!-- ============================ قائمة المتابعة ============================ -->
+    <section class="view" id="view-queue" data-view="queue" aria-labelledby="queue-title" hidden>
+      <header class="section-head section-head--row">
+        <div>
+          <span class="kicker"><span class="kicker__dot"></span> خط الإنتاج</span>
+          <h1 id="queue-title" tabindex="-1">قائمة المتابعة</h1>
+          <p>ابحث، فلتر،عدّل، وحرّك كل فكرة من «فكرة» إلى «منشور» — مع تصدير Markdown بضغطة واحدة.</p>
+        </div>
+        <button class="btn btn--primary" type="button" data-nav="studio">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+          فكرة جديدة
+        </button>
+      </header>
+
+      <div class="stat-grid" id="queue-stats"></div>
+
+      <section class="panel queue-toolbar" aria-label="بحث وتصفية">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <input type="search" id="queue-search" placeholder="ابحث في العنوان، الموضوع، السكربت…" aria-label="بحث في الأفكار">
+        </div>
+        <div class="queue-toolbar__filters">
+          <label class="select-wrap">
+            <span class="sr-only">تصفية حسب الحالة</span>
+            <select id="queue-status-filter">
+              <option value="all">كل الحالات</option>
+              <option value="idea">فكرة</option>
+              <option value="ready">جاهز</option>
+              <option value="scheduled">مجدول</option>
+              <option value="published">منشور</option>
+            </select>
+          </label>
+          <label class="select-wrap">
+            <span class="sr-only">تصفية حسب المنصة</span>
+            <select id="queue-platform-filter">
+              <option value="all">كل المنصات</option>
+              <option value="tiktok">تيك توك</option>
+              <option value="instagram">إنستغرام</option>
+              <option value="facebook">فيسبوك</option>
+            </select>
+          </label>
+          <button class="btn btn--soft" type="button" data-action="export-md">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 17v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            تصدير Markdown
+          </button>
+        </div>
+      </section>
+
+      <p class="queue-note" id="queue-note"></p>
+      <div id="queue-list"></div>
+    </section>
+
+    <!-- ============================ Premium ============================ -->
+    <section class="view" id="view-premium" data-view="premium" aria-labelledby="premium-title" hidden>
+      <header class="section-head">
+        <span class="kicker kicker--gold"><span class="kicker__dot"></span> مساحة إضافية</span>
+        <h1 id="premium-title" tabindex="-1">Premium</h1>
+        <p>أفكار غير محدودة، قوالب متقدمة، خطافات بديلة، مخطط أسبوعي، وتصدير منسّق — بسعر بسيط.</p>
+      </header>
+
+      <div id="premium-hero"></div>
+      <div id="premium-features"></div>
+      <div id="premium-demo"></div>
+
+      <section class="panel premium-note">
+        <span class="premium-note__icon" aria-hidden="true">🛠️</span>
+        <div>
+          <h2>ملاحظة للمطوّر</h2>
+          <p>تفعيل Premium الحالي تجريبي ومحلي بالكامل ولا يتم أي دفع. عند الإطلاق الرسمي اربط زر الاشتراك بـ Stripe / Paddle على الويب، أو Google Play Billing على أندرويد، وStoreKit على iOS. مواضع الربط موضّحة بتعليقات داخل <code>js/app.js</code> في الدالة <code>startPremiumCheckout()</code>.</p>
+        </div>
+      </section>
+
+      <section class="panel premium-faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">أسئلة سريعة</h2>
+        <details>
+          <summary>هل أستطيع تجربة Premium قبل الدفع؟</summary>
+          <p>نعم. استخدم زر «تفعيل تجريبي» في الأعلى. التفعيل محلي ولا يطلب بطاقة، ويمكنك إعادته للمجاني في أي وقت.</p>
+        </details>
+        <details>
+          <summary>هل تُرفع أفكاري إلى خادم؟</summary>
+          <p>لا. التوليد يتم داخل المتصفح، وكل البيانات تُحفظ في <code>localStorage</code> على جهازك. لا توجد حسابات ولا تحليلات.</p>
+        </details>
+        <details>
+          <summary>ماذا يحدث إذا حذفت بيانات المتصفح؟</summary>
+          <p>ستفقد الأفكار والإعدادات المحلية. صدّر نسخة JSON احتياطية من قسم الخصوصية قبل حذف بيانات المتصفح.</p>
+        </details>
+        <details>
+          <summary>هل الأسعار نهائية؟</summary>
+          <p>السعر المعروض 1.14$ شهرياً للنسخة التجريبية. ستظهر الضرائب والعملة المحلية عند ربط بوابة الدفع الرسمية.</p>
+        </details>
+      </section>
+    </section>
+
+    <!-- ============================ الخصوصية والبيانات ============================ -->
+    <section class="view" id="view-privacy" data-view="privacy" aria-labelledby="privacy-title" hidden>
+      <header class="section-head">
+        <span class="kicker"><span class="kicker__dot"></span> جهازك، قواعدك</span>
+        <h1 id="privacy-title" tabindex="-1">الخصوصية والبيانات</h1>
+        <p>نسخة احتياطية كاملة، تثبيت التطبيق، وسياسة خصوصية واضحة: بياناتك محلية ولا نرى شيئاً.</p>
+      </header>
+
+      <div class="privacy-grid">
+        <section class="panel data-panel" aria-labelledby="data-title">
+          <div class="panel-head panel-head--compact">
+            <div>
+              <span class="card-kicker">النسخ الاحتياطي</span>
+              <h2 id="data-title">بياناتك تحت سيطرتك</h2>
+            </div>
+            <span class="panel-glyph" aria-hidden="true">💾</span>
+          </div>
+          <div class="data-stats" id="data-stats"></div>
+          <div class="button-grid">
+            <button class="btn btn--soft" type="button" data-action="export-backup">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 17v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              تصدير JSON
+            </button>
+            <button class="btn btn--ghost" type="button" data-action="import-backup">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21V9m0 0 4 4m-4-4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 7V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              استيراد نسخة
+            </button>
+            <button class="btn btn--ghost" type="button" data-action="load-demo">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+              أفكار تجريبية
+            </button>
+            <button class="btn btn--danger" type="button" data-action="clear-all">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7m-8 0 1 13h8l1-13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              حذف كل البيانات
+            </button>
+          </div>
+          <input type="file" id="import-file" accept="application/json,.json" hidden>
+          <p class="hint">الاستيراد يستبدل المحتوى الحالي بالكامل. صدّر نسخة أولاً إن كنت غير متأكد.</p>
+        </section>
+
+        <section class="panel install-panel" aria-labelledby="install-title">
+          <div class="panel-head panel-head--compact">
+            <div>
+              <span class="card-kicker">التطبيق</span>
+              <h2 id="install-title">التثبيت والعمل دون اتصال</h2>
+            </div>
+            <span class="panel-glyph" aria-hidden="true">📲</span>
+          </div>
+          <div class="pwa-state" id="pwa-state"></div>
+          <div class="button-grid button-grid--two">
+            <button class="btn btn--primary" type="button" id="install-btn" data-action="install" hidden>تثبيت التطبيق</button>
+            <button class="btn btn--ghost" type="button" data-action="check-offline">فحص العمل دون اتصال</button>
+          </div>
+          <p class="hint" id="install-help">بعد أول زيارة وأنت متصل، تعمل الواجهة دون إنترنت. على آيفون: زر المشاركة ← إضافة إلى الشاشة الرئيسية.</p>
+        </section>
+      </div>
+
+      <section class="panel privacy-policy" id="privacy-policy" aria-labelledby="policy-title">
+        <div class="privacy-policy__head">
+          <span class="privacy-policy__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 3 5 6v5c0 4.6 2.9 8.4 7 10 4.1-1.6 7-5.4 7-10V6l-7-3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <div>
+            <span class="card-kicker">شفافية كاملة</span>
+            <h2 id="policy-title">سياسة الخصوصية</h2>
+            <p class="muted">آخر تحديث: ديسمبر 2026 · تنطبق على تطبيق Creator Studio</p>
+          </div>
+        </div>
+
+        <div class="policy-body">
+          <p><strong>الخلاصة:</strong> هذا التطبيق يعمل محلياً بالكامل. لا ننشئ حساباً، ولا نجمع بيانات شخصية، ولا نستخدم تحليلات أو تتبّعاً. كل ما تكتبه يبقى داخل متصفح جهازك إلا إذا قررت أنت تصديره أو مشاركته.</p>
+
+          <h3>1. البيانات التي تُحفظ</h3>
+          <p>يحفظ التطبيق داخل <code>localStorage</code> في متصفحك: الأفكار، السكربتات، التعليقات، الهاشتاغات، المنصات، أوقات النشر، الحالات، حصة التوليد، وحالة Premium التجريبية. هذه البيانات مرتبطة بهذا الجهاز وهذا المتصفح.</p>
+
+          <h3>2. ما لا نجمعه</h3>
+          <ul>
+            <li>لا حسابات ولا بريد إلكتروني ولا أرقام هواتف.</li>
+            <li>لا أدوات تحليلات أو تتبّع أو إعلانات حقيقية أو بصمات أجهزة.</li>
+            <li>لا رفع للنصوص أو الصور إلى خوادمنا — لا يوجد خادم في النسخة المحلية.</li>
+            <li>لا نطلب صلاحية الموقع أو الكاميرا أو الميكروفون أو جهات الاتصال.</li>
+          </ul>
+
+          <h3>3. المشاركة والنسخ</h3>
+          <p>أزرار النسخ والمشاركة تعمل فقط عند ضغطها. النسخ يستخدم حافظة الجهاز، والمشاركة تستخدم واجهة المشاركة في نظامك (Web Share API) إن كانت متاحة. نحن لا نرى ولا نحتفظ بما تشاركه. زر «مشاهدة إعلان» محاكاة تعليمية فقط ولا يتصل بأي شبكة إعلانات.</p>
+
+          <h3>4. النسخ الاحتياطي</h3>
+          <p>يمكنك تصدير كل بياناتك كملف JSON واستيرادها لاحقاً. أنت تتحكم في هذا الملف ومكان تخزينه. استيراد ملف يستبدل البيانات الحالية بعد تأكيدك.</p>
+
+          <h3>5. الحفظ والحذف</h3>
+          <p>يمكنك حذف كل البيانات من «الخصوصية والبيانات ← حذف كل البيانات». حذف بيانات المتصفح أو إلغاء تثبيت التطبيق يزيل المحتوى المحلي أيضاً. البيانات المحذوفة لا يمكن استعادتها إلا من نسخة احتياطية صدّرتها بنفسك.</p>
+
+          <h3>6. Premium والمدفوعات</h3>
+          <p>في النسخة الحالية، تفعيل Premium تجريبي ومحلي ولا يتم أي دفع. عند إضافة الشراء الرسمي مستقبلاً، ستُعالج المدفوعات بواسطة بوابة الدفع أو المتجر وفق سياساتهما، ولن نستلم بيانات بطاقتك.</p>
+
+          <h3>7. الأطراف الثالثة</h3>
+          <p>إذا استضفت النسخة على خدمة استضافة أو ثبّتها من متجر تطبيقات، فقد تجمع تلك الجهة بيانات تقنية أساسية (مثل عنوان IP أو نوع الجهاز) وفق سياسة الخصوصية الخاصة بها. التطبيق نفسه لا يضيف أي تتبّع.</p>
+
+          <h3>8. الأطفال</h3>
+          <p>التطبيق غير موجّه للأطفال دون 13 عاماً، ولا نجمع عن قصد أي بيانات منهم.</p>
+
+          <h3>9. التغييرات والتواصل</h3>
+          <p>قد نحدّث هذه السياسة عند إضافة ميزات جديدة، وسيظهر تاريخ التحديث أعلى الصفحة. للاستفسارات: <span class="muted">أضف بريد الدعم قبل النشر الرسمي</span>.</p>
+        </div>
+      </section>
+    </section>
+
+    <footer class="app-footer">
+      <span>استوديو صانع المحتوى · Creator Studio</span>
+      <span class="app-footer__dot" aria-hidden="true">·</span>
+      <span>بيانات محلية، بلا تتبّع</span>
+      <span class="app-footer__version" id="footer-version">v2.0.2</span>
+    </footer>
+  </main>
+
+  <nav class="bottom-nav" id="bottom-nav" aria-label="التنقل السفلي"></nav>
+
+  <!-- نافذة تحرير الفكرة -->
+  <div class="modal" id="edit-modal" hidden>
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__panel modal__panel--wide" role="dialog" aria-modal="true" aria-labelledby="edit-title">
+      <header class="modal__head">
+        <div>
+          <span class="card-kicker">المحرر الكامل</span>
+          <h2 id="edit-title">تعديل الفكرة</h2>
+        </div>
+        <button class="icon-btn" type="button" data-close-modal aria-label="إغلاق المحرر">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+      <div class="modal__body" id="edit-body"></div>
+    </div>
+  </div>
+
+  <!-- نافذة الترقية -->
+  <div class="modal" id="upgrade-modal" hidden>
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__panel modal__panel--premium" role="dialog" aria-modal="true" aria-labelledby="upgrade-title">
+      <header class="modal__head">
+        <div>
+          <span class="card-kicker">خطة Premium</span>
+          <h2 id="upgrade-title">افتح كل أدوات الاستوديو</h2>
+        </div>
+        <button class="icon-btn" type="button" data-close-modal aria-label="إغلاق">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+      <div class="modal__body" id="upgrade-body"></div>
+    </div>
+  </div>
+
+  <!-- نافذة الإعلان المكافئ -->
+  <div class="modal modal--center" id="ad-modal" hidden>
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__panel modal__panel--ad" role="dialog" aria-modal="true" aria-labelledby="ad-title">
+      <div class="ad-stage">
+        <span class="ad-stage__tag">إعلان مكافئ · محاكاة</span>
+        <div class="ad-stage__screen" aria-hidden="true">
+          <span class="ad-stage__orb"></span>
+          <span class="ad-stage__play">▶</span>
+        </div>
+        <h2 id="ad-title">مساحة إعلانية قصيرة</h2>
+        <p id="ad-copy">شاهد 5 ثوانٍ لتحصل على توليد إضافي واحد. هذه محاكاة محلية ولا تتصل بأي شبكة إعلانات.</p>
+        <div class="ad-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="ad-progress"><span id="ad-progress-bar"></span></div>
+        <p class="ad-countdown" id="ad-countdown">5</p>
+      </div>
+      <div class="modal__actions">
+        <button class="btn btn--ghost" type="button" data-close-modal>إلغاء</button>
+        <button class="btn btn--gold" type="button" id="ad-reward-btn" data-action="claim-ad" disabled>استلم +1</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة تأكيد -->
+  <div class="modal modal--center" id="confirm-modal" hidden>
+    <div class="modal__backdrop" data-confirm-cancel></div>
+    <div class="modal__panel modal__panel--confirm" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+      <div class="confirm-icon" aria-hidden="true">!</div>
+      <h2 id="confirm-title">تأكيد</h2>
+      <p id="confirm-message"></p>
+      <div class="modal__actions">
+        <button class="btn btn--ghost" type="button" id="confirm-cancel" data-confirm-cancel>إلغاء</button>
+        <button class="btn btn--danger" type="button" id="confirm-ok">تأكيد</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="false"></div>
+
+  <noscript>
+    <div class="noscript">يحتاج الاستوديو إلى تفعيل JavaScript في المتصفح.</div>
+  </noscript>
+</body>
+</html>
