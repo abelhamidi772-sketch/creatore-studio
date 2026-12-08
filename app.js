@@ -1983,11 +1983,26 @@ function startPremiumCheckout() {
   openUpgrade("هذه نسخة تجريبية: التفعيل محلي بالكامل ولا يتم أي دفع. عند الربط الرسمي ستُفتح بوابة الدفع هنا.");
 }
 
-function activatePremium() {
+const PREMIUM_ACTIVATION_CODES = ["CREATOR-2026", "STUDIO-VIP"]; // غيّرها أو أضف رموزك
+
+function activatePremium(providedCode = "") {
   if (isPremium()) {
     closeAllModals();
     return;
   }
+
+  const enteredCode =
+    String(providedCode || "").trim() ||
+    window.prompt("أدخل رمز تفعيل Premium بعد إتمام الدفع:") ||
+    "";
+
+  const normalized = enteredCode.trim().toUpperCase();
+
+  if (!PREMIUM_ACTIVATION_CODES.includes(normalized)) {
+    toast("رمز التفعيل غير صحيح. لم يتم تفعيل Premium.");
+    return;
+  }
+
   state.plan.premium = true;
   state.plan.since = Date.now();
   syncQuota();
@@ -1996,7 +2011,22 @@ function activatePremium() {
   saveState(true);
   closeAllModals();
   renderAll();
-  toast("تم تفعيل Premium تجريبياً على هذا الجهاز. استمتع بكل الأدوات.", "info");
+  toast("تم تفعيل Premium على هذا الجهاز! استمتع بكل الأدوات.");
+}
+  if (!PREMIUM_ACTIVATION_CODES.includes(normalized)) {
+    toast("رمز التفعيل غير صحيح. لم يتم تفعيل Premium.");
+    return;
+  }
+
+  state.plan.premium = true;
+  state.plan.since = Date.now();
+  syncQuota();
+  state.quota.used = 0;
+  state.quota.bonus = 0;
+  saveState(true);
+  closeAllModals();
+  renderAll();
+  toast("تم تفعيل Premium على هذا الجهاز! استمتع بكل الأدوات.");
 }
 
 async function resetPremium() {
