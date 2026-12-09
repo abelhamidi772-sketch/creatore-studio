@@ -3,7 +3,7 @@
    Offline-first cache for the PWA shell and local assets.
    ========================================================= */
 
-const CACHE_VERSION = "creator-studio-v2.0.9";
+const CACHE_VERSION = "creator-studio-v2.0.10";
 const CACHE_PREFIX = "creator-studio-";
 
 const PRECACHE_URLS = [
